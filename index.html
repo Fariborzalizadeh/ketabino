@@ -1,0 +1,158 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کتابینو | استودیوی نشر دیجیتال</title>
+<style>
+:root{--navy:#101d32;--gold:#c6a45b;--cream:#f4f1e9;--ink:#202938;--muted:#718096;--line:#e4e8ee;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--navy);color:white}button.secondary{background:#edf0f4;color:var(--navy)}button.gold{background:var(--gold);color:#172235}button.danger{background:#fff0f0;color:#a22}button:disabled{opacity:.45;cursor:not-allowed}
+header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:bold}.brand small{display:block;color:#d7c18c;font-size:11px}.actions{display:flex;gap:7px;flex-wrap:wrap}
+main{max-width:1250px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+aside,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #15253b08}
+aside{padding:14px;height:max-content;position:sticky;top:12px}.side-title{font-weight:bold;margin:3px 6px 12px}.navbtn{width:100%;text-align:right;background:transparent;color:#344258;margin:3px 0}.navbtn.active{background:#f4f0e5;color:#71551d;font-weight:bold}
+.workspace{min-width:0}.panel{padding:18px;margin-bottom:16px}.panel h2{margin:0 0 12px;font-size:19px;color:var(--navy)}.sub{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;color:#526176}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:#172235;min-width:0}.field textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.check{display:flex;align-items:center;gap:7px;font-size:13px;padding:5px 0}.check input{accent-color:var(--gold)}
+.chapterlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.chapter{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:9px}.chapter button{padding:5px 8px}.chapter .select{flex:1;text-align:right;background:transparent;color:#243550;padding:4px}
+#editor{min-height:330px;border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;outline:none;line-height:2.1}.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.toolbar button{padding:6px 10px;background:#edf0f4;color:#25334a}.toolbar select{padding:6px;border:1px solid var(--line);border-radius:8px}
+.coverbox{background:var(--navy);color:#f5e7c3;min-height:240px;border:5px double var(--gold);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background-size:cover;background-position:center}
+.coverbox h2{color:#f5e7c3;font-size:27px}.coverbox p{color:#e2c77f}
+.badge{display:inline-block;padding:2px 9px;border-radius:30px;background:#eaf5ee;color:#287044;font-size:11px}
+.hidden{display:none!important}.note{background:#fff8e8;border:1px solid #f0dfb5;padding:10px;border-radius:9px;font-size:12px;color:#6e5625}
+footer{text-align:center;color:#788394;font-size:11px;padding:18px}
+.modal{position:fixed;inset:0;background:#0b1525aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{background:#fff;border-radius:16px;padding:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto}.bookpage{background:#fff;max-width:700px;min-height:650px;margin:12px auto;padding:65px 55px;box-shadow:0 4px 22px #0002;white-space:normal;line-height:2.1}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}header{padding:12px}.bookpage{padding:30px 22px;min-height:500px}}
+@media print{body{background:#fff}header,aside,.no-print,.panel:not(.printable),footer{display:none!important}main{display:block;margin:0;padding:0}.workspace{display:block}.panel.printable{border:0;box-shadow:none;padding:0}.bookpage{box-shadow:none;margin:0 auto;max-width:none;min-height:0;page-break-after:always;padding:var(--pt,22mm) var(--pr,20mm)}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark">ک</div><div><b>کتابینو</b><small>KETABINO · از ایده تا کتاب</small></div></div>
+ <div class="actions"><button id="saveBtn">ذخیره پروژه</button><button id="previewBtn">پیش‌نمایش کتاب</button><button class="gold" id="pdfBtn">چاپ / دریافت PDF</button></div>
+</header>
+<main>
+<aside class="no-print">
+ <div class="side-title">استودیوی کتابینو</div>
+ <button class="navbtn active" data-tab="book">مشخصات کتاب</button>
+ <button class="navbtn" data-tab="structure">ساختار و فصل‌ها</button>
+ <button class="navbtn" data-tab="write">ویرایشگر متن</button>
+ <button class="navbtn" data-tab="design">جلد و صفحه‌آرایی</button>
+ <button class="navbtn" data-tab="publish">انتشار و خروجی</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+ <div class="sub">پروژه روی همین مرورگر ذخیره می‌شود.</div>
+ <div class="row" style="margin-top:10px"><button class="secondary" id="exportProject">خروجی پشتیبان</button><button class="secondary" id="importBtn">بازیابی</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
+</aside>
+<section class="workspace">
+ <section class="panel tab" id="tab-book">
+  <h2>مشخصات کتاب</h2><div class="grid">
+   <div class="field"><label>عنوان کتاب</label><input id="title" placeholder="عنوان کتاب"></div>
+   <div class="field"><label>نام نویسنده</label><input id="author" placeholder="نام نویسنده"></div>
+   <div class="field"><label>نام ناشر (اختیاری)</label><input id="publisher" placeholder="نام ناشر"></div>
+   <div class="field"><label>زیرعنوان</label><input id="subtitle" placeholder="زیرعنوان کتاب"></div>
+   <div class="field"><label>سال انتشار</label><input id="year" placeholder="۱۴۰۵"></div>
+   <div class="field"><label>زبان</label><select id="language"><option value="fa">فارسی</option><option value="en">انگلیسی</option><option value="ar">عربی</option></select></div>
+  </div><div class="field" style="margin-top:12px"><label>معرفی کوتاه کتاب</label><textarea id="description" placeholder="درباره این کتاب..."></textarea></div>
+ </section>
+ <section class="panel tab hidden" id="tab-structure">
+  <h2>ساختار کتاب و اجزای اختیاری</h2><div class="sub">هر بخش را که نیاز دارید فعال کنید. ترتیب پیشنهادی در پیش‌نمایش رعایت می‌شود.</div>
+  <div class="grid" id="parts"></div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+  <div class="row between"><h2 style="margin:0">فصل‌ها</h2><button id="addChapter">+ افزودن فصل</button></div><div id="chapterList" class="chapterlist"></div>
+ </section>
+ <section class="panel tab hidden" id="tab-write">
+  <div class="row between"><div><h2>ویرایشگر کتاب</h2><div class="sub">فصل فعال را انتخاب کنید و متن خود را بنویسید.</div></div><select id="activeChapter"></select></div>
+  <div class="toolbar">
+   <button data-cmd="bold"><b>ضخیم</b></button><button data-cmd="italic"><i>مورب</i></button><button data-cmd="underline"><u>زیرخط</u></button>
+   <button data-cmd="insertUnorderedList">فهرست نقطه‌ای</button><button data-cmd="insertOrderedList">فهرست شماره‌ای</button>
+   <button id="h2">عنوان بخش</button><button id="footnote">پاورقی</button><button id="imageBtn">درج تصویر</button>
+   <select id="fontSize"><option value="3">اندازه معمولی</option><option value="4">درشت</option><option value="5">خیلی درشت</option><option value="2">ریز</option></select>
+   <input type="file" id="imageFile" accept="image/*" class="hidden">
+  </div>
+  <div id="editor" contenteditable="true" spellcheck="true" aria-label="متن فصل"></div>
+  <div class="row between" style="margin-top:10px"><span class="sub" id="wordCount">۰ واژه</span><button class="secondary" id="saveChapter">ذخیره متن فصل</button></div>
+  <div class="note" style="margin-top:12px">تصاویر و متن فصل در ذخیره محلی مرورگر قرار می‌گیرند. برای تصاویر حجیم، نسخه پشتیبان JSON را نیز نگه دارید.</div>
+ </section>
+ <section class="panel tab hidden" id="tab-design">
+  <h2>جلد، پشت جلد و صفحه‌آرایی</h2><div class="grid">
+   <div class="field"><label>عنوان روی جلد</label><input id="coverTitle"></div>
+   <div class="field"><label>نام روی جلد</label><input id="coverAuthor"></div>
+   <div class="field"><label>رنگ پس‌زمینه جلد</label><input id="coverColor" type="color" value="#101d32"></div>
+   <div class="field"><label>تصویر جلد</label><input id="coverImage" type="file" accept="image/*"></div>
+   <div class="field"><label>قطع کتاب</label><select id="paper"><option value="A4">A4</option><option value="A5" selected>A5</option><option value="B5">B5</option></select></div>
+   <div class="field"><label>فونت پایه</label><select id="font"><option>Tahoma</option><option>Arial</option><option>Vazirmatn</option><option>Georgia</option></select></div>
+   <div class="field"><label>حاشیه صفحات (میلی‌متر)</label><input id="margin" type="number" min="8" max="40" value="20"></div>
+   <div class="field"><label>متن پشت جلد</label><textarea id="backText" placeholder="معرفی کتاب برای پشت جلد"></textarea></div>
+  </div>
+  <h2 style="margin-top:18px">پیش‌نمایش جلد</h2><div id="coverPreview" class="coverbox"><h2>عنوان کتاب</h2><p>نام نویسنده</p></div>
+  <div class="grid" style="margin-top:12px">
+   <label class="check"><input type="checkbox" id="headerOn" checked> نمایش سرصفحه</label>
+   <label class="check"><input type="checkbox" id="pageOn" checked> نمایش شماره صفحه</label>
+   <label class="check"><input type="checkbox" id="footersOn" checked> نمایش پاصفحه</label>
+  </div>
+  <div class="grid"><div class="field"><label>متن سرصفحه</label><input id="headerText" placeholder="عنوان کتاب"></div><div class="field"><label>متن پاصفحه</label><input id="footerText" placeholder="نام نویسنده"></div></div>
+ </section>
+ <section class="panel tab hidden" id="tab-publish">
+  <h2>انتشار و خروجی</h2><div class="field"><label>روش دسترسی خواننده</label><select id="access"><option value="both">مطالعه آنلاین و دریافت فایل</option><option value="online">فقط مطالعه آنلاین با لینک</option><option value="download">فقط دریافت فایل</option></select></div>
+  <div class="grid" style="margin-top:12px"><label class="check"><input type="checkbox" id="private"> کتاب خصوصی باشد</label><label class="check"><input type="checkbox" id="allowDownload" checked> اجازه دریافت فایل</label></div>
+  <div class="field"><label>قیمت پیشنهادی (اختیاری)</label><input id="price" type="number" placeholder="تومان"></div>
+  <div class="note" style="margin-top:12px">انتشار آنلاین با لینک عمومی، فروش، پرداخت و فضای ابری در این نسخه به سرور و حساب کاربری نیاز دارد و هنوز فعال نیست. این نسخه فایل کتاب را روی دستگاه شما آماده می‌کند.</div>
+  <div class="row" style="margin-top:14px"><button id="htmlExport">ساخت نسخه مطالعه آنلاین (HTML)</button><button class="secondary" id="epubInfo">درباره خروجی EPUB</button></div>
+ </section>
+ <section class="panel printable hidden" id="printArea"><div id="printContent"></div></section>
+ <div class="panel no-print"><div class="row between"><div><b>کتابینو | KETABINO</b><div class="sub">از ایده تا کتاب · بنیان‌گذار: فریبرز علیزاده</div></div><span class="badge">نسخه آزمایشی آفلاین</span></div></div>
+</section></main>
+<footer>کتابینو · ابزار تألیف و آماده‌سازی کتاب · اطلاعات این نسخه در مرورگر شما نگهداری می‌شود.</footer>
+<div class="modal" id="modal"><div class="modalbox"><div class="row between"><h2>پیش‌نمایش کتاب</h2><button class="secondary" id="closeModal">بستن</button></div><div id="previewPages"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const partNames=["صفحه عنوان","شناسنامه کتاب","تقدیم‌نامه","سخن ناشر","مقدمه","فهرست مطالب","فهرست تصاویر","فصل‌ها","منابع و مآخذ","واژه‌نامه","درباره نویسنده","پشت جلد"];
+let state={chapters:[{id:1,title:"فصل اول",html:"<p>نوشتن را از اینجا آغاز کنید...</p>"}],active:1,parts:["صفحه عنوان","شناسنامه کتاب","مقدمه","فهرست مطالب","فصل‌ها","درباره نویسنده","پشت جلد"],coverData:""};
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function val(id){return $(id).value}
+function getChapter(){return state.chapters.find(c=>c.id===state.active)||state.chapters[0]}
+function saveEditor(){let c=getChapter();if(c)c.html=$("editor").innerHTML}
+function refreshChapters(){let list=$("chapterList"),sel=$("activeChapter");list.innerHTML="";sel.innerHTML="";
+state.chapters.forEach((c,i)=>{let d=document.createElement("div");d.className="chapter";d.innerHTML=`<button class="select">${esc(c.title)}</button><button class="secondary up">↑</button><button class="secondary down">↓</button><button class="danger del">×</button>`;d.querySelector(".select").onclick=()=>choose(c.id);d.querySelector(".del").onclick=()=>{if(state.chapters.length<2)return alert("حداقل یک فصل لازم است.");state.chapters=state.chapters.filter(x=>x.id!==c.id);state.active=state.chapters[0].id;refreshChapters();choose(state.active)};d.querySelector(".up").onclick=()=>move(i,-1);d.querySelector(".down").onclick=()=>move(i,1);list.append(d);let o=document.createElement("option");o.value=c.id;o.textContent=c.title;sel.append(o)});
+sel.value=state.active}
+function move(i,dir){let j=i+dir;if(j<0||j>=state.chapters.length)return;[state.chapters[i],state.chapters[j]]=[state.chapters[j],state.chapters[i]];refreshChapters()}
+function choose(id){saveEditor();state.active=Number(id);let c=getChapter();$("editor").innerHTML=c.html;$("activeChapter").value=id;countWords()}
+function countWords(){let t=$("editor").innerText.trim();$("wordCount").textContent=(t?t.split(/\s+/).length:0)+" واژه"}
+function renderParts(){let box=$("parts");box.innerHTML="";partNames.forEach(p=>{let l=document.createElement("label");l.className="check";l.innerHTML=`<input type="checkbox" ${state.parts.includes(p)?"checked":""}> ${p}`;l.querySelector("input").onchange=e=>{state.parts=e.target.checked?[...state.parts,p]:state.parts.filter(x=>x!==p)};box.append(l)})}
+function data(){saveEditor();return {meta:Object.fromEntries(["title","author","publisher","subtitle","year","language","description","coverTitle","coverAuthor","coverColor","paper","font","margin","backText","headerText","footerText","access","price"].map(k=>[k,val(k)])),chapters:state.chapters,parts:state.parts,active:state.active,coverData:state.coverData,flags:Object.fromEntries(["headerOn","pageOn","footersOn","private","allowDownload"].map(k=>[k,$(k).checked]))}}
+function applyData(d){if(d.meta)Object.entries(d.meta).forEach(([k,v])=>{if($(k))$(k).value=v});state.chapters=d.chapters||state.chapters;state.parts=d.parts||state.parts;state.active=d.active||state.chapters[0].id;state.coverData=d.coverData||"";if(d.flags)Object.entries(d.flags).forEach(([k,v])=>{if($(k))$(k).checked=v});renderParts();refreshChapters();choose(state.active);updateCover()}
+function persist(){try{localStorage.setItem("ketabino_project_v1",JSON.stringify(data()));return true}catch(e){alert("فضای ذخیره مرورگر کافی نیست. تصاویر را کوچک‌تر کنید یا خروجی پشتیبان بگیرید.");return false}}
+function updateCover(){let t=val("coverTitle")||val("title")||"عنوان کتاب",a=val("coverAuthor")||val("author")||"نام نویسنده";$("coverPreview").style.backgroundColor=val("coverColor")||"#101d32";$("coverPreview").style.backgroundImage=state.coverData?`linear-gradient(#101d3288,#101d3288),url(${state.coverData})`:"none";$("coverPreview").innerHTML=`<h2>${esc(t)}</h2><p>${esc(a)}</p>`}
+function bookHtml(){let d=data(),m=d.meta,chapters=d.chapters;let out=[];if(d.parts.includes("صفحه عنوان"))out.push(`<section class="page title"><h1>${esc(m.title||"عنوان کتاب")}</h1><h3>${esc(m.subtitle)}</h3><p>${esc(m.author)}</p></section>`);
+if(d.parts.includes("شناسنامه کتاب"))out.push(`<section class="page"><h2>شناسنامه کتاب</h2><p>عنوان: ${esc(m.title)}</p><p>نویسنده: ${esc(m.author)}</p><p>ناشر: ${esc(m.publisher)}</p><p>سال انتشار: ${esc(m.year)}</p></section>`);
+["تقدیم‌نامه","سخن ناشر","مقدمه"].forEach(p=>{if(d.parts.includes(p))out.push(`<section class="page"><h2>${p}</h2><p></p></section>`)});
+if(d.parts.includes("فهرست مطالب"))out.push(`<section class="page"><h2>فهرست مطالب</h2><ol>${chapters.map(c=>`<li>${esc(c.title)}</li>`).join("")}</ol></section>`);
+if(d.parts.includes("فصل‌ها"))chapters.forEach((c,i)=>out.push(`<section class="page chapterpage"><h2>${esc(c.title)}</h2>${c.html}</section>`));
+if(d.parts.includes("درباره نویسنده"))out.push(`<section class="page"><h2>درباره نویسنده</h2><p>${esc(m.author)}</p></section>`);
+if(d.parts.includes("پشت جلد"))out.push(`<section class="page"><h2>درباره کتاب</h2><p>${esc(m.description||m.backText)}</p></section>`);
+return `<style>body{font-family:${esc(m.font)},Tahoma,sans-serif;direction:rtl;color:#222}.page{page-break-after:always;min-height:240mm;padding:${Math.max(8,Number(m.margin)||20)}mm;line-height:2.1}.page h2{color:#182b47}.title{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}.title h1{font-size:30px}.chapterpage img{max-width:100%;height:auto}.chapterpage{overflow-wrap:anywhere} @page{size:${m.paper};margin:0}</style>${out.join("")}`}
+function showPreview(){saveEditor();$("previewPages").innerHTML=bookHtml();$("modal").classList.add("show")}
+function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$("tab-"+b.dataset.tab).classList.remove("hidden")});
+$("addChapter").onclick=()=>{saveEditor();let id=Date.now();state.chapters.push({id,title:"فصل جدید "+state.chapters.length,html:"<p></p>"});refreshChapters();choose(id)};
+$("activeChapter").onchange=e=>choose(e.target.value);
+$("editor").oninput=countWords;$("saveChapter").onclick=()=>{saveEditor();persist();alert("متن فصل ذخیره شد.")};
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$("editor").focus()});
+$("h2").onclick=()=>document.execCommand("formatBlock",false,"h2");
+$("fontSize").onchange=e=>{document.execCommand("fontSize",false,e.target.value);$("editor").focus()};
+$("footnote").onclick=()=>{let t=prompt("متن پاورقی را وارد کنید:");if(t)document.execCommand("insertHTML",false,`<sup title="${esc(t)}">[پاورقی]</sup><small> (${esc(t)})</small>`);$("editor").focus()};
+$("imageBtn").onclick=()=>$("imageFile").click();
+$("imageFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{document.execCommand("insertHTML",false,`<p><img src="${r.result}" alt="تصویر کتاب" style="max-width:100%"></p>`);saveEditor()};r.readAsDataURL(f);e.target.value=""};
+$("coverImage").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{state.coverData=r.result;updateCover()};r.readAsDataURL(f)};
+["title","author","coverTitle","coverAuthor","coverColor"].forEach(k=>$(k).oninput=updateCover);
+$("saveBtn").onclick=()=>{if(persist())alert("پروژه در همین مرورگر ذخیره شد.")};
+$("pdfBtn").onclick=()=>{saveEditor();$("printContent").innerHTML=bookHtml();$("printArea").classList.remove("hidden");$("printArea").style.setProperty("--pt",(Number(val("margin"))||20)+"mm");$("printArea").style.setProperty("--pr",(Number(val("margin"))||20)+"mm");window.print();setTimeout(()=>$("printArea").classList.add("hidden"),1200)};
+$("previewBtn").onclick=showPreview;$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("exportProject").onclick=()=>download("ketabino-backup.json",JSON.stringify(data(),null,2),"application/json");
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{applyData(JSON.parse(r.result));persist();alert("پروژه بازیابی شد.")}catch(x){alert("فایل پشتیبان معتبر نیست.")}};r.readAsText(f)};
+$("htmlExport").onclick=()=>download("ketabino-book.html",`<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>${esc(val("title"))}</title><body>${bookHtml()}</body></html>`,"text/html;charset=utf-8");
+$("epubInfo").onclick=()=>alert("تولید EPUB استاندارد در این نسخه هنوز فعال نیست. برای خروجی معتبر EPUB باید بسته‌بندی ZIP، فایل OPF، ناوبری و آزمون سازگاری اضافه شود.");
+let saved=localStorage.getItem("ketabino_project_v1");if(saved){try{applyData(JSON.parse(saved))}catch(e){renderParts();refreshChapters();choose(state.active)}}else{renderParts();refreshChapters();choose(state.active)}
+updateCover();
+</script></body></html>
