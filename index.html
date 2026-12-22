@@ -155,4 +155,25 @@ $("htmlExport").onclick=()=>download("ketabino-book.html",`<!doctype html><html 
 $("epubInfo").onclick=()=>alert("تولید EPUB استاندارد در این نسخه هنوز فعال نیست. برای خروجی معتبر EPUB باید بسته‌بندی ZIP، فایل OPF، ناوبری و آزمون سازگاری اضافه شود.");
 let saved=localStorage.getItem("ketabino_project_v1");if(saved){try{applyData(JSON.parse(saved))}catch(e){renderParts();refreshChapters();choose(state.active)}}else{renderParts();refreshChapters();choose(state.active)}
 updateCover();
+ (function(){
+  var _orig = refreshChapters;
+  refreshChapters = function(){
+    _orig();
+    document.querySelectorAll("#chapterList .chapter").forEach(function(row, i){
+      if(row.querySelector(".rename")) return;
+      var chap = state.chapters[i];
+      if(!chap) return;
+      var b = document.createElement("button");
+      b.className = "secondary rename";
+      b.textContent = "✏️";
+      b.style.cssText = "padding:5px 8px";
+      b.onclick = function(){
+        var n = prompt("عنوان جدید فصل:", chap.title);
+        if(n && n.trim()){ chap.title = n.trim(); refreshChapters(); persist(); }
+      };
+      row.insertBefore(b, row.querySelector(".del"));
+    });
+  };
+  refreshChapters();
+})();
 </script></body></html>
